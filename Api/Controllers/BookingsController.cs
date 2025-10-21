@@ -14,7 +14,7 @@ namespace Api.Controllers
     /// <param name="bookingService">The Booking service.</param>
     [Route("api/[controller]")]
     [ApiController]
-    public class BookingController(IBookingService bookingService) : ControllerBase
+    public class BookingsController(IBookingService bookingService) : ControllerBase
     {
         /// <summary>
         /// The Booking service.
