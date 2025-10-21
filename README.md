@@ -84,6 +84,32 @@ The project uses LocalDB for local development. By default, you can use the stan
   - **Bookings**: Create booking, get booking by reference
   - **Admin** : Seed/reset database for testing
 
+## Project Requirements Checklist
+### Business Rules
+ - [x] Hotels have 3 room types: Single, Double, Deluxe
+ - [x] Each hotel has 6 rooms
+ - [x] A room cannot be double-booked for any given night
+ - [x] Guests do not need to change rooms during their stay
+ - [x] Booking numbers are unique
+ - [x] Room capacity is enforced
+
+### Business Functionality
+ - [x] Find a hotel by name: `GET /api/hotels/{name}`
+ - [x] Find available rooms between two dates: `GET /api/hotels/available-rooms`
+ - [x] Book a room: `POST /api/bookings`
+ - [x] Find booking details by booking reference: `GET /api/bookings/{bookingReference}`
+
+### Technical Architecture
+ - [x] ASP.NET Core Web API with RESTful endpoints
+ - [x] EF Core for persistence and database migrations
+ - [x] Clean Architecture / API --> Service --> Repository pattern
+ - [x] Domain-Driven Design principles applied
+ - [x] Mapster used for DTO mapping
+ - [x] Swagger/OpenAPI available for testing
+ - [x] Seed and reset functionality for test data
+ - [x] No authentication (as per requirements)
+ - [ ] Optional: Automated tests (not implemented, per brief this is non-essential)
+
 
 ## Seeding and Resetting Database
 - The API exposes endpoints for test data management (no authentication required):
