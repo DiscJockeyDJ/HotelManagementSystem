@@ -52,7 +52,14 @@ namespace Domain.Entities
         /// <param name="startDate">The check-in date time of the Booking.</param>
         /// <param name="endDate">The check-out date time of the Booking.</param>
         /// <returns>The <see cref="Booking"/> to create.</returns>
-        /// <exception cref="InvalidOperationException">Thrown if number of guests exceeds room capacity or dates are invalid.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown when:
+        /// <list type="bullet">
+        ///   <item><description>The number of guests exceeds the room capacity.</description></item>
+        ///   <item><description>The start or end dates are invalid (e.g., end date before start date).</description></item>
+        ///   <item><description>The room is not available for the entire stay duration.</description></item>
+        /// </list>
+        /// </exception>
         /// <exception cref="EntityNotFoundException">If the room or room type does not exist.</exception>
         /// <remarks>
         /// Ensures that the booking does not require guests to change rooms during their stay.
@@ -73,6 +80,12 @@ namespace Domain.Entities
             if (numberOfGuests > room.RoomType.Capacity)
             {
                 throw new InvalidOperationException("Number of guests exceeds room capacity.");
+            }
+
+            // Check that the room is fully available.
+            if (room.Bookings.Any(b => !(b.EndDate <= startDate || b.StartDate >= endDate)))
+            {
+                throw new InvalidOperationException("Room is not available for the entire stay duration.");
             }
 
             if (startDate >= endDate)
